@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090D16">
+  <title>Huawei Watch Fit Cards — Text to AMOLED Gallery Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="watch-icon" aria-hidden="true"></div>
+      <div>
+        <h1>Watch Fit Cards</h1>
+        <p class="subtitle" data-i18n="subtitle">Text → crisp AMOLED PNG cards for Huawei Watch Gallery</p>
+      </div>
+    </div>
+    <button id="langToggle" class="btn-ghost" type="button" aria-label="Switch language">RU / EN</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <div class="panel-head">
+        <h2 data-i18n="inputTitle">Your Text</h2>
+        <div class="head-actions">
+          <button id="loadDemoBtn" class="btn-small" type="button" data-i18n="demoBtn">Demo</button>
+          <button id="clearBtn" class="btn-small" type="button" data-i18n="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <textarea id="textInput" rows="11" spellcheck="false" placeholder="Paste your notes here..."></textarea>
+
+      <div class="hint-row" data-i18n="syntaxHint">
+        Tip: <code>---</code> = new card · <code># Title</code> · <code>- bullet</code> · <code>&gt; callout box</code> · <code>**bold**</code>
+      </div>
+
+      <div class="settings-grid">
+        <label class="field">
+          <span data-i18n="presetLabel">Watch Model</span>
+          <select id="presetSelect">
+            <option value="fit5pro" selected>Huawei Watch Fit 5 Pro / Fit 4 (408×480)</option>
+            <option value="fit3">Huawei Watch Fit 3 (408×480)</option>
+            <option value="gt5">Huawei Watch GT 5 / 4 Round (466×466)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="splitLabel">Split Mode</span>
+          <select id="splitSelect">
+            <option value="auto" data-i18n="splitAuto" selected>Auto-fit into cards</option>
+            <option value="manual" data-i18n="splitManual">Manual (--- separator)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="clockLabel">Clock Safe Zone</span>
+          <select id="clockSelect">
+            <option value="bottom" data-i18n="clockBottom" selected>Bottom 28% (Gallery clock)</option>
+            <option value="top" data-i18n="clockTop">Top 28%</option>
+            <option value="none" data-i18n="clockNone">None (full screen)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="accentLabel">Accent Color</span>
+          <select id="accentSelect">
+            <option value="cycle" data-i18n="accentCycle" selected>Auto-cycle bright AMOLED</option>
+            <option value="#7DD3FC">Sky Blue</option>
+            <option value="#FDE047">Bright Yellow</option>
+            <option value="#6EE7B7">Mint Green</option>
+            <option value="#E9D5FF">Lavender</option>
+            <option value="#FDA4AF">Coral Pink</option>
+            <option value="#5EEAD4">Teal</option>
+            <option value="#FDBA74">Warm Orange</option>
+            <option value="#FFFFFF">Pure White</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="fontLabel">Max Font Size: <strong id="fontVal">16.5px</strong></span>
+          <input id="fontSlider" type="range" min="12.5" max="19" step="0.5" value="16.5">
+        </label>
+
+        <label class="field">
+          <span data-i18n="topPadLabel">Top Safe Margin: <strong id="topPadVal">46px</strong></span>
+          <input id="topPadSlider" type="range" min="20" max="68" step="2" value="46">
+        </label>
+      </div>
+
+      <div class="toggles-row">
+        <label class="check">
+          <input id="pageNumCheck" type="checkbox" checked>
+          <span data-i18n="pageNumLabel">Bottom-right numbering (01/16)</span>
+        </label>
+        <label class="check">
+          <input id="overlayCheck" type="checkbox" checked>
+          <span data-i18n="overlayLabel">Preview watch bezel &amp; clock guide</span>
+        </label>
+        <label class="check">
+          <input id="autoHighlightCheck" type="checkbox" checked>
+          <span data-i18n="highlightLabel">Auto-highlight lead terms</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-head preview-head">
+        <div class="stats">
+          <h2 data-i18n="previewTitle">Preview</h2>
+          <span id="cardCountBadge" class="count-badge">0 / 20</span>
+        </div>
+        <div class="export-actions">
+          <button id="shareBtn" class="btn-primary hidden" type="button" data-i18n="shareAllBtn">Save to Photos</button>
+          <button id="downloadZipBtn" class="btn-primary" type="button" data-i18n="downloadZipBtn">Download ZIP</button>
+        </div>
+      </div>
+
+      <p id="limitWarn" class="limit-warn hidden" data-i18n="limitWarn">
+        More than 20 cards — Huawei Health Gallery watch face accepts up to 20 photos at once.
+      </p>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="footerNote">100% client-side in your browser — your notes never leave your device.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
